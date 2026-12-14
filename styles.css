@@ -1313,3 +1313,5 @@ h4.book-title{ margin: 0; }
 @media (max-width: 860px){ .hero-links{ margin-bottom: 20px; } }
 .hero .hero-lead{ font-weight: 500; }
 .hero .hero-lead{ font-size: 18px; font-weight: 400; line-height: 1.35; }
+@media (max-width: 860px){ .hero-quote h1{ font-size: 28px; line-height: 1.15; } }
+@media (max-width: 860px){ .hero-links{ display: none; } }
