@@ -813,16 +813,12 @@ h4.book-title{ margin: 0; }
 }
 
 .hero-tag{
-  display: inline-block;
-  margin: 0 0 18px 0;
+  display: block;
+  margin: 0 0 12px 0;
   max-width: none;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 2px solid #111;
-  background: #fbcb00;
-  font-weight: 900;
-  font-size: 16px;
-  box-shadow: 3px 3px 0 #111;
+  padding: 0;
+  font-weight: 800;
+  font-size: 17px;
 }
 
 .page-hero h1{
@@ -915,7 +911,7 @@ h4.book-title{ margin: 0; }
   }
   .hero-johanna{ left: 0; width: 42%; }
   .hero-shape-sun{ top: -4%; }
-  .hero-tag{ font-size: 14px; padding: 7px 13px; }
+  .hero-tag{ font-size: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -1109,7 +1105,7 @@ h4.book-title{ margin: 0; }
   font-size: 16px;
   font-weight: 700;
 }
-.skapande-home .hero-tag{ margin-bottom: 18px; }
+.skapande-home .hero-tag{ margin-bottom: 10px; }
 .skapande-more{
   margin: 0 0 14px 0;
   max-width: 34ch;
@@ -1131,5 +1127,189 @@ h4.book-title{ margin: 0; }
 @media (max-width: 860px){
   .skapande-home .skapande-text h2{ margin-bottom: 14px; }
   .skapande-more{ font-size: 18px; }
-  .skapande-home .hero-tag{ margin-bottom: 14px; }
+  .skapande-home .hero-tag{ margin-bottom: 8px; }
 }
+
+/* ===== Startsidan: toppen som kollage ===== */
+.hero{ overflow: hidden; }
+.hero .hero-tag{ margin-bottom: 12px; }
+.home-collage{
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  justify-self: end;
+  aspect-ratio: 1 / 1;
+}
+.home-photo{
+  position: absolute;
+  z-index: 2;
+  left: 18%;
+  top: 12%;
+  width: 64%;
+  aspect-ratio: 1 / 1;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 6px solid #fff;
+  box-shadow: 0 22px 50px rgba(0,0,0,0.22);
+  transform: rotate(3deg);
+  animation: home-fade 700ms cubic-bezier(.2,.8,.2,1) both;
+}
+.home-photo img, .home-cover img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.home-cover{
+  position: absolute;
+  z-index: 3;
+  width: 32%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+  animation: home-fade 700ms cubic-bezier(.2,.8,.2,1) both;
+}
+.home-cover-1{ left: 0; top: 0; transform: rotate(-8deg); animation-delay: 120ms; }
+.home-cover-2{ right: 0; bottom: 6%; transform: rotate(7deg); animation-delay: 200ms; }
+.home-johanna{
+  position: absolute;
+  z-index: 4;
+  left: 2%;
+  bottom: -2%;
+  width: 58%;
+  height: auto;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 12px 18px rgba(0,0,0,0.25));
+  animation: home-pop 800ms 300ms cubic-bezier(.2,1.4,.4,1) both;
+}
+.home-shape-circle{
+  width: 46%;
+  aspect-ratio: 1;
+  right: -6%;
+  top: -2%;
+  border-radius: 50%;
+  background: var(--bg-2);
+}
+.home-shape-ring{
+  width: 26%;
+  aspect-ratio: 1;
+  left: 4%;
+  top: 40%;
+  border-radius: 50%;
+  border: 3px dashed rgba(0,0,0,0.35);
+}
+.home-shape-dots{
+  width: 34%;
+  height: 24%;
+  left: 40%;
+  bottom: -4%;
+  background-image: radial-gradient(rgba(0,0,0,0.22) 2.5px, transparent 3px);
+  background-size: 16px 16px;
+}
+@keyframes home-fade{
+  from{ opacity: 0; translate: 0 18px; }
+  to{ opacity: 1; translate: 0 0; }
+}
+@keyframes home-pop{
+  from{ opacity: 0; translate: 0 30px; scale: 0.85; }
+  to{ opacity: 1; translate: 0 0; scale: 1; }
+}
+@media (prefers-reduced-motion: reduce){
+  .home-photo, .home-cover, .home-johanna{ animation: none; }
+}
+@media (max-width: 860px){
+  .hero{ padding: 40px 0 48px 0; }
+  .home-collage{ justify-self: center; max-width: 380px; margin-top: 8px; }
+  .hero .hero-tag{ margin-bottom: 10px; }
+}
+.skapande-home{ overflow: hidden; }
+
+/* Variant: serietidning (svarta kanter, hård skugga) */
+.home-collage.is-comic .home-photo,
+.home-collage.is-comic .home-cover{
+  border: 3px solid #111;
+  box-shadow: 6px 6px 0 #111;
+}
+.home-collage.is-comic .home-photo{ left: auto; right: 4%; top: 10%; width: 60%; border-radius: 22px; transform: rotate(4deg); }
+.home-collage.is-comic .home-cover{ width: 34%; border-radius: 12px; }
+.home-collage.is-comic .home-cover-1{ left: 2%; top: 2%; transform: rotate(-6deg); }
+.home-collage.is-comic .home-cover-2{ right: 0; bottom: 2%; transform: rotate(-4deg); }
+.home-collage.is-comic .home-johanna{ left: 0; bottom: -2%; width: 56%; transform: rotate(-5deg); filter: none; }
+.home-collage.is-comic .home-shape-circle{ width: 56%; right: -4%; top: -6%; background: var(--bg-3); border: 3px solid #111; }
+.home-collage.is-comic .home-shape-ring{ display: none; }
+.home-collage.is-comic .home-shape-dots{ width: 40%; height: 28%; left: -2%; top: 30%; bottom: auto; }
+
+/* Startsidan: små länkar ovanför rubriken */
+.hero-links{
+  margin: 0 0 26px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.hero-links a{
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.hero-links a:hover{ text-decoration-thickness: 2.5px; }
+@media (max-width: 860px){
+  .hero-links{ margin-bottom: 18px; font-size: 14px; }
+}
+
+/* Startsidan: rubriken som citat, samma stil som mottot */
+.hero-links{ margin-bottom: 46px; }
+.hero-quote{
+  position: relative;
+  background: #fff;
+  border: 2px solid #111;
+  border-radius: 26px;
+  box-shadow: 6px 6px 0 #111;
+  padding: 30px 30px 28px 30px;
+  transform: rotate(-1.5deg);
+  max-width: 560px;
+}
+.hero-quote::before{
+  content: "”";
+  position: absolute;
+  top: -38px;
+  left: 20px;
+  font-size: 120px;
+  line-height: 1;
+  font-weight: 900;
+  color: #fbcb00;
+  text-shadow: 3px 3px 0 #111;
+}
+.hero-quote h1{
+  font-size: clamp(24px, 2.8vw, 36px);
+  font-weight: 900;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.hero .hero-lead{ margin-top: 26px; }
+@media (max-width: 860px){
+  .hero-links{ margin-bottom: 40px; }
+  .hero-quote{ padding: 26px 22px 22px 22px; }
+}
+@media (min-width: 861px){ .hero-grid{ gap: 56px; } }
+/* Citatet utan ruta, men fortfarande lite snett */
+.hero-quote{
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}
+.hero-quote::before{ top: -62px; left: -4px; }
+@media (max-width: 860px){
+  .hero-quote{ padding: 0; }
+  .hero-quote::before{ top: -58px; }
+}
+.hero-links{ margin-bottom: 64px; }
+.hero-quote::before{ top: -66px; font-size: 104px; }
+@media (max-width: 860px){
+  .hero-links{ margin-bottom: 56px; }
+  .hero-quote::before{ top: -60px; font-size: 96px; }
+}
+.hero-quote::before{ content: none; }
+.hero-links{ margin-bottom: 26px; }
+@media (max-width: 860px){ .hero-links{ margin-bottom: 20px; } }
+.hero .hero-lead{ font-weight: 500; }
+.hero .hero-lead{ font-size: 18px; font-weight: 400; line-height: 1.35; }
