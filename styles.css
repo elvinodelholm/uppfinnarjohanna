@@ -826,8 +826,8 @@ h4.book-title{ margin: 0; }
 }
 
 .page-hero h1{
-  font-size: clamp(30px, 4.2vw, 52px);
-  line-height: 1.12;
+  font-size: clamp(23px, 2.6vw, 34px);
+  line-height: 1.18;
   letter-spacing: -0.02em;
 }
 
@@ -914,6 +914,7 @@ h4.book-title{ margin: 0; }
     padding: 0 0 30px 44px;
   }
   .hero-johanna{ left: 0; width: 42%; }
+  .hero-shape-sun{ top: -4%; }
   .hero-tag{ font-size: 14px; padding: 7px 13px; }
 }
 
